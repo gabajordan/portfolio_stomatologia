@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Stomatologii Powiśle · Gaba Jordan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>/* Shared styles for project detail pages */
+:root {
+  --bg: oklch(0.985 0.003 80);
+  --bg-2: oklch(0.965 0.004 80);
+  --ink: oklch(0.18 0.005 80);
+  --ink-soft: oklch(0.32 0.005 80);
+  --muted: oklch(0.55 0.004 80);
+  --hairline: oklch(0.9 0.003 80);
+  --stripe: oklch(0.92 0.003 80);
+
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --label: "DM Sans", "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  --maxw: 1280px;
+  --gutter: clamp(20px, 4vw, 56px);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--ink); color: var(--bg); }
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.label-text {
+  font-family: var(--label);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* — Top bar — */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in oklab, var(--bg) 92%, transparent);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--hairline);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 16px; font-weight: 500; letter-spacing: -0.01em;
+}
+.brand .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ink); display: inline-block;
+}
+.back {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--label); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-soft); font-weight: 600;
+  transition: color .2s ease, gap .25s cubic-bezier(.2,.7,.2,1);
+}
+.back:hover { color: var(--ink); gap: 14px; }
+
+/* — Project header — */
+.project-head {
+  padding-top: clamp(56px, 8vw, 110px);
+  padding-bottom: clamp(40px, 6vw, 72px);
+  border-bottom: 1px solid var(--hairline);
+}
+.eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+.eyebrow .rule { flex: 0 0 56px; height: 1px; background: var(--ink); }
+
+.project-head-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+}
+@media (max-width: 880px) { .project-head-grid { grid-template-columns: 1fr; } }
+
+.project-head h1 {
+  margin: 0;
+  font-size: clamp(40px, 6.4vw, 88px);
+  line-height: 1.0;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.project-head h1 span { color: var(--muted); font-weight: 400; }
+
+.project-meta-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 32px;
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  max-width: 560px;
+}
+.project-meta-list dt { color: var(--muted); margin-bottom: 6px; }
+.project-meta-list dd { margin: 0; font-size: 14px; color: var(--ink); }
+
+.client-logo {
+  display: flex; align-items: flex-start; justify-content: flex-end;
+  height: auto;
+  min-height: 0;
+}
+.client-logo .logo-mark {
+  width: 100%;
+  max-width: 252px;
+  height: 77px;
+  display: flex; align-items: flex-start; justify-content: flex-end;
+  color: var(--ink);
+}
+@media (max-width: 880px) {
+  .client-logo .logo-mark { justify-content: flex-start; }
+}
+.client-logo .logo-mark > svg,
+.client-logo .logo-mark > img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  overflow: visible;
+}
+@media (max-width: 880px) {
+  .client-logo { justify-content: flex-start; }
+}
+
+/* — Body / description — */
+.project-body {
+  padding-top: clamp(56px, 7vw, 96px);
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+.project-body-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: clamp(24px, 4vw, 64px);
+}
+@media (max-width: 720px) { .project-body-grid { grid-template-columns: 1fr; } }
+
+.project-body p {
+  margin: 0 0 1em 0;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+  max-width: 64ch;
+}
+.project-body p:last-child { margin-bottom: 0; }
+.project-body p strong, .project-body p b { color: var(--ink); font-weight: 500; }
+
+/* — Gallery (up to 8 images) — */
+/* Gallery aligns with the description column: same 220px label gutter + gap. */
+.gallery {
+  padding-top: clamp(40px, 5vw, 72px);
+  padding-bottom: clamp(72px, 9vw, 128px);
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  column-gap: clamp(24px, 4vw, 64px);
+  row-gap: clamp(16px, 1.6vw, 24px);
+}
+.gallery > .shot {
+  grid-column: 2;
+}
+@media (max-width: 720px) {
+  .gallery { grid-template-columns: 1fr; }
+  .gallery > .shot { grid-column: 1; }
+}
+.shot {
+  position: relative;
+  border: 1px solid var(--hairline);
+  background: var(--bg-2);
+  overflow: hidden;
+  width: 100%;
+  /* Match paragraph: same font-size + same max-width unit (ch) so they line up. */
+  font-size: clamp(17px, 1.4vw, 19px);
+  max-width: 64ch;
+  margin: 0;
+}
+.shot img,
+.shot .img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* placeholder fills */
+.ph-stripes-h { background: repeating-linear-gradient(0deg, var(--bg-2) 0 14px, var(--stripe) 14px 15px); }
+.ph-stripes-v { background: repeating-linear-gradient(90deg, var(--bg-2) 0 18px, var(--stripe) 18px 19px); }
+.ph-stripes-d { background: repeating-linear-gradient(135deg, var(--bg-2) 0 10px, var(--stripe) 10px 11px); }
+.ph-stripes-d2 { background: repeating-linear-gradient(45deg, var(--bg-2) 0 12px, var(--stripe) 12px 13px); }
+.ph-grid {
+  background-color: var(--bg-2);
+  background-image:
+    linear-gradient(var(--stripe) 1px, transparent 1px),
+    linear-gradient(90deg, var(--stripe) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.ph-block { background: var(--bg-2); }
+.ph-dark { background: oklch(0.22 0.005 80); }
+.ph-mid { background: oklch(0.78 0.004 80); }
+
+.shot-cap {
+  position: absolute; left: 12px; bottom: 12px;
+  font-family: var(--label); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); background: var(--bg);
+  padding: 4px 8px; border: 1px solid var(--hairline);
+  font-weight: 600;
+}
+.ph-dark + .shot-cap, .shot.ph-dark .shot-cap {
+  color: oklch(0.85 0.003 80); background: oklch(0.18 0.005 80); border-color: oklch(0.32 0.005 80);
+}
+
+/* gallery layout spans + ratios */
+.col-12 { grid-column: span 12; }
+.col-8 { grid-column: span 8; }
+.col-7 { grid-column: span 7; }
+.col-6 { grid-column: span 6; }
+.col-5 { grid-column: span 5; }
+.col-4 { grid-column: span 4; }
+.ratio-16-9 { aspect-ratio: 16 / 9; }
+.ratio-3-2 { aspect-ratio: 3 / 2; }
+.ratio-4-3 { aspect-ratio: 4 / 3; }
+.ratio-1-1 { aspect-ratio: 1 / 1; }
+.ratio-4-5 { aspect-ratio: 4 / 5; }
+.ratio-3-4 { aspect-ratio: 3 / 4; }
+@media (max-width: 880px) {
+  .col-12, .col-8, .col-7, .col-6, .col-5, .col-4 { grid-column: span 12; }
+}
+
+/* — Footer — */
+footer {
+  padding-top: 28px; padding-bottom: 36px;
+}
+.foot {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.foot .colophon { font-family: var(--label); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<nav class="topbar" data-screen-label="Pasek górny">
+  <div class="wrap topbar-inner">
+    <a href="https://gabajordan.github.io/portfolio/" class="back home">
+      <span>Strona główna</span>
+    </a>
+  </div>
+</nav>
+
+<header class="project-head" data-screen-label="01 Nagłówek projektu">
+  <div class="wrap">
+    <div class="project-head-grid">
+      <div>
+        <h1>Studio Stomatologii <span>Powiśle</span></h1>
+        <dl class="project-meta-list">
+          <div>
+            <dt class="label-text">Zakres</dt>
+            <dd>Identyfikacja wizualna · Projekt logo · Logo modularne</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="client-logo">
+        <div class="logo-mark">
+          <img src="logos/powisle.svg" alt="Logo Stomatologii Powiśle" style="filter: none;">
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="project-body" data-screen-label="02 Opis">
+  <div class="wrap">
+    <div class="project-body-grid">
+      <div class="label-text">O projekcie</div>
+      <div>
+        <p>Identyfikacja wizualna dla ekskluzywnego studia stomatologicznego, obejmująca modularny system logo zaprojektowany z myślą o różnorodnych zastosowaniach. Projekt objął wysokiej klasy papeterię i materiały promocyjne, a jego zwieńczeniem były autorskie zaproszenia na wydarzenie Vogue. Tożsamość połączyła kliniczną precyzję z poczuciem ciepła i dobrostanu, odzwierciedlając butikowe podejście studia do opieki nad pacjentem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="03 Galeria">
+  <div class="wrap gallery">
+      <figure class="shot ratio-16-9">
+        <img src="projects/powisle-01.jpg" alt="powisle-01.jpg" loading="lazy">
+      </figure>
+      <figure class="shot ratio-1-1">
+        <img src="projects/powisle-02.jpg" alt="powisle-02.jpg" loading="lazy">
+      </figure>
+      <figure class="shot ratio-16-9">
+        <img src="projects/powisle-03.jpg" alt="powisle-03.jpg" loading="lazy">
+      </figure>
+      <figure class="shot ratio-1-1">
+        <img src="projects/powisle-04.jpg" alt="powisle-04.jpg" loading="lazy">
+      </figure>
+      <figure class="shot ratio-16-9">
+        <img src="projects/powisle-05.jpg" alt="powisle-05.jpg" loading="lazy">
+      </figure>
+      <figure class="shot ratio-16-9">
+        <img src="projects/powisle-06.jpg" alt="powisle-06.jpg" loading="lazy">
+      </figure>
+      <figure class="shot ratio-16-9">
+        <img src="projects/powisle-07.jpg" alt="powisle-07.jpg" loading="lazy">
+      </figure>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span class="colophon">© 2014 — 2026 · Gaba Jordan · Warszawa</span>
+  </div>
+</footer>
+
+
+</body></html>
